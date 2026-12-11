@@ -123,7 +123,18 @@
   /* Closing */
   .closing{padding:56px 0 104px}
   .closing .wrap>.cta-card{position:relative;overflow:hidden;text-align:center;padding:88px 32px 176px;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:0 40px 80px -50px rgba(20,22,27,.3)}
-  .closing .cta-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 150H380L400 135L420 160L450 40L480 180L505 150H760L790 130L820 150L850 90L880 170L900 150H1200' fill='none' stroke='%23BFC4CC' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M760 150H810L900 60' fill='none' stroke='%23FF4D1A' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='900' cy='60' r='6' fill='%23FF4D1A'/%3E%3C/svg%3E") center bottom/100% 200px no-repeat;opacity:.45}
+  .closing .cta-card>.cta-ecg{position:absolute;left:0;right:0;bottom:0;width:100%;height:200px;pointer-events:none}
+  .cta-ecg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .cta-ecg .t{stroke:#D3D7DD;stroke-width:2}
+  .cta-ecg .s{stroke:var(--accent);stroke-width:2.5}
+  .cta-ecg circle{fill:var(--accent)}
+  .js .cta-ecg .t,.js .cta-ecg .s{stroke-dasharray:1;stroke-dashoffset:1.02}
+  .js .cta-ecg .t{transition:stroke-dashoffset 1.8s cubic-bezier(.45,.05,.25,1) .3s}
+  .js .cta-ecg .s{transition:stroke-dashoffset .7s cubic-bezier(.3,.6,.2,1) 1.75s}
+  .js .cta-ecg circle{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .4s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+  .js .cta-ecg circle:nth-of-type(1){transition-delay:1.7s}.js .cta-ecg circle:nth-of-type(2){transition-delay:2.35s}
+  .js .in .cta-ecg .t,.js .in .cta-ecg .s{stroke-dashoffset:0}
+  .js .in .cta-ecg circle{opacity:1;transform:none}
   .closing .cta-card>*{position:relative}
   .closing h2{max-width:780px;margin:16px auto 18px}
   .closing p{color:var(--ink-2);font-size:18px;max-width:520px;margin:0 auto 34px}
@@ -214,7 +225,8 @@
     html{scroll-behavior:auto}
     .trace,.signal{stroke-dashoffset:0}.dot{opacity:1;transform:none}.pulse{display:none}
     .js .reveal,.js .row,.js .chart g[fill] circle,.js .chart .halo{opacity:1!important;transform:none!important}
-    .js .chart polyline{stroke-dashoffset:0!important}
+    .js .chart polyline,.js .cta-ecg path{stroke-dashoffset:0!important}
+    .js .cta-ecg circle{opacity:1!important;transform:none!important}
   }
 </style>
 </head>
@@ -256,18 +268,18 @@
       <path class="trace light" pathLength="1" d="M0 260 H380 L420 220 H600 M1000 60 H1080 L1100 30 L1120 80 L1140 0 L1160 120 L1180 40 L1200 70 H1400"/>
       <path class="trace" pathLength="1" d="M0 210 H200 Q210 210 215 200 L235 175 L255 215 L285 60 L310 250 L330 200 Q340 175 355 200 L370 210 H560 L600 200 H760 Q770 200 778 185 L805 140 L835 210 L870 20 L915 280 L950 200 Q960 185 975 160 L1000 140 L1020 170 L1030 200 H1400"/>
       <path class="pulse" pathLength="1" d="M0 210 H200 Q210 210 215 200 L235 175 L255 215 L285 60 L310 250 L330 200 Q340 175 355 200 L370 210 H560 L600 200 H760 Q770 200 778 185 L805 140 L835 210 L870 20 L915 280 L950 200 Q960 185 975 160 L1000 140 L1020 170 L1030 200 H1400"/>
-      <path class="signal" pathLength="1" style="--d:1s" d="M560 210 H640 L840 30"/>
+      <path class="signal" pathLength="1" style="--d:1s" d="M600 200 H640 L840 30"/>
       <path class="signal" pathLength="1" style="--d:1.6s" d="M1040 110 H1130 L1230 10"/>
-      <path class="signal" pathLength="1" style="--d:1.8s" d="M1100 230 H1160 L1210 185"/>
+      <path class="signal" pathLength="1" style="--d:1.8s" d="M1100 230 H1160 L1190 200"/>
       <circle class="gdot" cx="420" cy="220" r="7"/>
       <circle class="gdot" cx="1000" cy="60" r="6"/>
-      <circle class="dot" style="--d:1.15s" cx="640" cy="210" r="9"/>
+      <circle class="dot" style="--d:1.15s" cx="640" cy="200" r="9"/>
       <circle class="dot" style="--d:1.65s" cx="1040" cy="110" r="9"/>
       <circle class="dot" style="--d:1.9s" cx="1130" cy="110" r="9"/>
       <circle class="dot" style="--d:2.2s" cx="1230" cy="10" r="9"/>
       <circle class="dot" style="--d:1.95s" cx="1160" cy="230" r="8"/>
-      <circle class="dot" style="--d:2.35s" cx="1210" cy="185" r="8"/>
-      <circle class="dot" style="--d:1.5s" cx="760" cy="120" r="6"/>
+      <circle class="dot" style="--d:2.3s" cx="1190" cy="200" r="8"/>
+      <circle class="dot" style="--d:1.7s" cx="840" cy="30" r="9"/>
     </svg>
   </div>
 </header>
@@ -331,12 +343,12 @@
           <g stroke="#D9DCE2" stroke-width="1"><line x1="34" y1="22" x2="316" y2="22"/><line x1="34" y1="70" x2="316" y2="70"/><line x1="34" y1="118" x2="316" y2="118"/></g>
           <rect x="34" y="52" width="282" height="48" rx="4" fill="#FF4D1A" opacity=".07"/>
           <g fill="#5E6470" font-size="9.5" text-anchor="end"><text x="26" y="25">High</text><text x="26" y="73">Mid</text><text x="26" y="121">Low</text></g>
-          <polyline fill="none" stroke="#BFC4CC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" points="56,34 126,50 216,62 296,76"/>
-          <polyline fill="none" stroke="#FF4D1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" points="56,112 126,98 216,86 296,72"/>
-          <g fill="#fff" stroke="#BFC4CC" stroke-width="2"><circle cx="56" cy="34" r="4"/><circle cx="126" cy="50" r="4"/><circle cx="216" cy="62" r="4"/><circle cx="296" cy="76" r="4"/></g>
-          <g fill="#FF4D1A"><circle cx="56" cy="112" r="4.5"/><circle cx="126" cy="98" r="4.5"/><circle cx="216" cy="86" r="4.5"/><circle cx="296" cy="72" r="6"/></g>
-          <circle class="halo" cx="296" cy="72" r="10" fill="none" stroke="#FF4D1A" stroke-opacity=".3" stroke-width="1.5"/>
-          <g fill="#5E6470" font-size="9.5" text-anchor="middle"><text x="56" y="150">Panel 1</text><text x="126" y="150">Panel 2</text><text x="216" y="150">Panel 3</text><text x="296" y="150">Panel 4</text></g>
+          <polyline fill="none" stroke="#BFC4CC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" points="56,28 136,40 216,50 296,60"/>
+          <polyline fill="none" stroke="#FF4D1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" points="56,112 136,102 216,92 296,80"/>
+          <g fill="#fff" stroke="#BFC4CC" stroke-width="2"><circle cx="56" cy="28" r="4"/><circle cx="136" cy="40" r="4"/><circle cx="216" cy="50" r="4"/><circle cx="296" cy="60" r="4"/></g>
+          <g fill="#FF4D1A"><circle cx="56" cy="112" r="4.5"/><circle cx="136" cy="102" r="4.5"/><circle cx="216" cy="92" r="4.5"/><circle cx="296" cy="80" r="6"/></g>
+          <circle class="halo" cx="296" cy="80" r="10" fill="none" stroke="#FF4D1A" stroke-opacity=".3" stroke-width="1.5"/>
+          <g fill="#5E6470" font-size="9.5" text-anchor="middle"><text x="56" y="150">Panel 1</text><text x="136" y="150">Panel 2</text><text x="216" y="150">Panel 3</text><text x="296" y="150">Panel 4</text></g>
         </svg>
       </div>
       <div class="rows">
@@ -351,6 +363,13 @@
 
 <section class="closing" id="contact">
   <div class="wrap reveal"><div class="cta-card">
+    <svg class="cta-ecg" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <path class="t" pathLength="1" d="M0 150 H380 L400 135 L420 160 L450 40 L480 180 L505 150 H760 L790 130 L820 150 L850 90 L880 170 L900 150 H1200"/>
+      <path class="pulse" pathLength="1" d="M0 150 H380 L400 135 L420 160 L450 40 L480 180 L505 150 H760 L790 130 L820 150 L850 90 L880 170 L900 150 H1200"/>
+      <path class="s" pathLength="1" d="M900 150 H960 L1040 70"/>
+      <circle cx="960" cy="150" r="6"/>
+      <circle cx="1040" cy="70" r="7"/>
+    </svg>
     <span class="eyebrow">Get started</span>
     <h2>Equip your clinical team with diagnostic clarity, wherever care happens.</h2>
     <p>Follow Dermiodx for upcoming feature releases, product updates and smarter clinical workflows.</p>
